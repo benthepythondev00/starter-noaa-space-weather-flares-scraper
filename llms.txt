@@ -1,0 +1,53 @@
+# NOAA Space Weather Flares Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the NOAA Space Weather Flares Scraper Apify Actor. Exports the latest NOAA SWPC GOES X-ray solar flare as structured JSON with begin_time, max_time, end_time, time_tag, begin_class, max_class, end_class, max_xrlong, satellite, source, scraped_at plus derived flare_class_letter, max_class_flux_wm2, noaa_r_scale, duration_minutes, rise_minutes, decay_minutes, freshness_minutes, satellite_label, event_key and run totals. Live sample run returned 1 row on 2026-12-17.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/noaa-space-weather-flares-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~noaa-space-weather-flares-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price on Free plan: $0.00005 Actor Start per GB of memory (minimum one event) plus $0.0025 per result ($2.50 per 1,000 results); Bronze $0.00225; Silver $0.002125; Gold $0.002 ($2.00 per 1,000 from the Store page); Platinum $0.001875; Diamond $0.00175
+- Limits: maxResults is an integer from 1 to 1000 (default and prefill 3); the upstream latest endpoint returned 1 record, so a run saves at most 1 row
+- Source: GET https://services.swpc.noaa.gov/json/goes/primary/xray-flares-latest.json over HTTPS with a custom User-Agent; no NOAA login, API key, JavaScript execution or proxy required
+- Behavior: maps 14 upstream keys, adds source and scraped_at, retries transient errors up to 4 attempts, slices to maxResults; a missing response or zero parsed rows logs a warning and finishes empty (soft-fail)
+- Output: begin_time, begin_class, max_time, max_class, max_ratio, max_ratio_time, max_xrlong, end_time, end_class, time_tag, satellite, current_class, current_ratio, current_int_xrlong, source, scraped_at
+- Derived fields: flare_class_letter, max_class_flux_wm2, noaa_r_scale, is_m_class_or_higher, is_x_class, duration_minutes, rise_minutes, decay_minutes, freshness_minutes, satellite_label, event_key, records_returned, highest_class, highest_r_scale, x_class_count, m_class_or_higher_count, total_duration_minutes, average_duration_minutes, max_duration_minutes, min_duration_minutes, latest_time_tag, latest_scraped_at, satellite_count
+- Last verified: 2026-12-17 against live actor U9SmAxziJPKjUGXrn, build 1.0.2, live run KmK6G1KmzYqQunT68
+
+## Files
+
+- python/noaa_space_weather_flares_cli.py: Python 3.9+ CLI, zero dependencies
+- node/noaa_space_weather_flares_cli.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: one real row from live run KmK6G1KmzYqQunT68 on 2026-12-17
+- skills/noaa-space-weather-flares-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- schema/: input, dataset, output and actor snapshot JSON
+- docs/starter-research.md: live pricing, adjacent space weather listings, upstream behavior, customer voice and verification notes
+- tests/test_starter.py: offline unit tests
+
+## Example input
+
+{"maxResults":3}
+
+## Output fields
+
+begin_time, begin_class, max_time, max_class, max_ratio, max_ratio_time, max_xrlong, end_time, end_class, time_tag, satellite, current_class, current_ratio, current_int_xrlong, source, scraped_at. The starter adds flare_class_letter, max_class_flux_wm2, noaa_r_scale, is_m_class_or_higher, is_x_class, duration_minutes, rise_minutes, decay_minutes, freshness_minutes, satellite_label, event_key, records_returned, highest_class, highest_r_scale, x_class_count, m_class_or_higher_count, total_duration_minutes, average_duration_minutes, max_duration_minutes, min_duration_minutes, latest_time_tag, latest_scraped_at and satellite_count.
+
+## Example commands
+
+python3 python/noaa_space_weather_flares_cli.py --max-results 3 --output flare.json --csv flare.csv
+node node/noaa_space_weather_flares_cli.mjs --max-results 20 --output flare.json --csv flare.csv
+python3 python/noaa_space_weather_flares_cli.py --dry-run
+
+## Cost rule
+
+The starter sends maxTotalChargeUsd equal to ceil(memory / 1024) * $0.00005 + min(maxResults, 1) * $0.0025 and requests memory=512. With the default input (maxResults=3), maxResults=20 and maxResults=1000 the worst-case cap is $0.00255 because the latest-flare endpoint returned 1 record on 2026-12-17. Apify charges only for rows actually saved. Use --dry-run to inspect the request before spending.
+
+## Data rights
+
+The National Weather Service disclaimer (https://www.weather.gov/disclaimer) says information on NWS web pages is in the public domain unless specifically noted otherwise and may be used without charge for any lawful purpose provided you do not claim it as your own, imply NOAA or NWS endorsement or affiliation, or modify the content and present it as official government material. The NOAA SWPC NOAA Scales page (https://www.swpc.noaa.gov/noaa-scales-explanation) documents the R1 to R5 radio blackout thresholds. Preserve source, scraped_at and the observation time with exports, label derived fields as starter calculations, and check current NOAA terms before redistributing rows. The Actor reads public JSON without signing in or bypassing access controls.
+
+## Attribution
+
+Product: https://apify.com/benthepythondev/noaa-space-weather-flares-scraper. Data source: https://services.swpc.noaa.gov/json/goes/primary/xray-flares-latest.json and https://www.swpc.noaa.gov/noaa-scales-explanation. Independent MIT-licensed starter, not an official NOAA, NWS or Apify product.

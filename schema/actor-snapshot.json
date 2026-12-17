@@ -1,0 +1,52 @@
+{
+  "actor": {
+    "id": "U9SmAxziJPKjUGXrn",
+    "fullName": "benthepythondev/noaa-space-weather-flares-scraper",
+    "title": "NOAA Space Weather Flares Scraper",
+    "url": "https://apify.com/benthepythondev/noaa-space-weather-flares-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05,
+      "PLATINUM": 3.75e-05,
+      "DIAMOND": 3.5e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.0025,
+      "BRONZE": 0.00225,
+      "SILVER": 0.002125,
+      "GOLD": 0.002,
+      "PLATINUM": 0.001875,
+      "DIAMOND": 0.00175
+    }
+  },
+  "storeOffer": "from $2.00 / 1,000 results",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 300,
+    "memoryMbytes": 512
+  },
+  "latestBuild": {
+    "buildId": "Q3YHFNAuGPhD5VIxO",
+    "buildNumber": "1.0.2",
+    "finishedAt": "2026-08-06T18:45:27.167Z",
+    "status": "SUCCEEDED"
+  },
+  "sampleRun": {
+    "runId": "KmK6G1KmzYqQunT68",
+    "datasetId": "k8cR1W3Dk15IeT2QD",
+    "input": {
+      "maxResults": 3
+    },
+    "startedAt": "2026-12-17T05:27:32.361Z",
+    "finishedAt": "2026-12-17T05:27:35.707Z",
+    "status": "SUCCEEDED",
+    "buildId": "Q3YHFNAuGPhD5VIxO",
+    "buildNumber": "1.0.2",
+    "rows": 1
+  },
+  "verifiedAt": "2026-12-17"
+}

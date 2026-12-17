@@ -1,0 +1,97 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "end_time",
+          "max_time",
+          "time_tag",
+          "end_class",
+          "max_class",
+          "max_ratio",
+          "satellite",
+          "begin_time",
+          "max_xrlong",
+          "begin_class",
+          "current_class",
+          "current_ratio",
+          "max_ratio_time",
+          "current_int_xrlong",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "end_time": {
+            "label": "End Time",
+            "format": "text"
+          },
+          "max_time": {
+            "label": "Max Time",
+            "format": "text"
+          },
+          "time_tag": {
+            "label": "Time Tag",
+            "format": "text"
+          },
+          "end_class": {
+            "label": "End Class",
+            "format": "text"
+          },
+          "max_class": {
+            "label": "Max Class",
+            "format": "text"
+          },
+          "max_ratio": {
+            "label": "Max Ratio",
+            "format": "text"
+          },
+          "satellite": {
+            "label": "Satellite",
+            "format": "text"
+          },
+          "begin_time": {
+            "label": "Begin Time",
+            "format": "text"
+          },
+          "max_xrlong": {
+            "label": "Max Xrlong",
+            "format": "text"
+          },
+          "begin_class": {
+            "label": "Begin Class",
+            "format": "text"
+          },
+          "current_class": {
+            "label": "Current Class",
+            "format": "text"
+          },
+          "current_ratio": {
+            "label": "Current Ratio",
+            "format": "text"
+          },
+          "max_ratio_time": {
+            "label": "Max Ratio Time",
+            "format": "text"
+          },
+          "current_int_xrlong": {
+            "label": "Current Int Xrlong",
+            "format": "text"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}
